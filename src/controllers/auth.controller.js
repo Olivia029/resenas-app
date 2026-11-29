@@ -10,6 +10,7 @@ const DUMMY_HASH = bcrypt.hashSync('dummy-password', SALT_ROUNDS);
 
 function issueSession(res, user) {
   const token = jwt.sign({ sub: user.id }, process.env.JWT_SECRET, {
+    algorithm: 'HS256',
     expiresIn: process.env.JWT_EXPIRES_IN || '2h',
   });
   res.cookie(COOKIE_NAME, token, cookieOptions());

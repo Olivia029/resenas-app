@@ -21,7 +21,7 @@ export async function authenticate(req, res, next) {
 
   let payload;
   try {
-    payload = jwt.verify(token, process.env.JWT_SECRET);
+    payload = jwt.verify(token, process.env.JWT_SECRET, { algorithms: ['HS256'] }); // algoritmo fijado
   } catch {
     throw new AppError(401, 'Sesión inválida o caducada');
   }
