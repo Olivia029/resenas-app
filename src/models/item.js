@@ -22,7 +22,8 @@ export async function list({ type, q, page, limit }) {
   }
   if (q) {
     // Parámetros enlazados: sin riesgo de inyección SQL
-    const like = `%${q}%`;
+    // Se escapan \ % _ para que el usuario no pueda usarlos como comodines
+    const like = `%${q.replace(/[\\%_]/g, '\\$&')}%`;
     query.where((b) => b.whereILike('items.title', like).orWhereILike('items.creator', like));
     countQuery.where((b) => b.whereILike('title', like).orWhereILike('creator', like));
   }

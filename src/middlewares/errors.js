@@ -20,6 +20,11 @@ export function errorHandler(err, req, res, next) {
     return res.status(400).json({ data: null, message: null, error: { code: 400, message: 'JSON inválido' } });
   }
 
+  // Body JSON mayor que el límite configurado en express.json
+  if (err.type === 'entity.too.large') {
+    return res.status(413).json({ data: null, message: null, error: { code: 413, message: 'Cuerpo demasiado grande' } });
+  }
+
   if (err instanceof AppError) {
     return res.status(err.status).json({
       data: null,

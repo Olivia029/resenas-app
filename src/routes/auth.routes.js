@@ -3,7 +3,7 @@ import { body } from 'express-validator';
 import rateLimit from 'express-rate-limit';
 import * as ctrl from '../controllers/auth.controller.js';
 import { authenticate } from '../middlewares/auth.js';
-import { validate } from '../middlewares/validate.js';
+import { validate, fitsBcrypt } from '../middlewares/validate.js';
 
 const router = Router();
 
@@ -29,7 +29,8 @@ router.post(
     .isLength({ max: 255 }).withMessage('email demasiado largo'),
   body('password')
     .isString()
-    .isLength({ min: 8, max: 72 }).withMessage('debe tener entre 8 y 72 caracteres')
+    .isLength({ min: 8 }).withMessage('debe tener al menos 8 caracteres')
+    .custom(fitsBcrypt).withMessage('es demasiado larga (máx. 72 bytes; las tildes y emojis ocupan más de uno)')
     .matches(/[A-Za-z]/).withMessage('debe contener al menos una letra')
     .matches(/\d/).withMessage('debe contener al menos un número'),
   validate,
@@ -40,7 +41,7 @@ router.post(
   '/login',
   authLimiter,
   body('email').isEmail().normalizeEmail().withMessage('email inválido'),
-  body('password').isString().notEmpty().isLength({ max: 72 }).withMessage('contraseña requerida'),
+  body('password').isString().notEmpty().custom(fitsBcrypt).withMessage('contraseña requerida (máx. 72 bytes)'),
   validate,
   ctrl.login,
 );
