@@ -153,5 +153,5 @@ curl -b cookies.txt http://localhost:3000/api/v1/users
 - `.env` y `node_modules/` están en `.gitignore`: nunca se suben.
 
 ## Autores
-Olivia Méndez Blanco
+Olivia Méndez Blanco y
 Sofia Huch Mosquera
