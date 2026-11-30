@@ -147,7 +147,7 @@ curl -b cookies.txt http://localhost:3000/api/v1/users
 
 ## Flujo de trabajo en equipo (Git)
 
-- Ramas: `main` (estable) y `dev` (integración). Cada tarea en una rama `feature/<nombre>` y Pull Request hacia `dev`.
+- Ramas: `main` (estable). Cada tarea en una rama `feature/`, `fix/` o `docs/` y Pull Request hacia `main`, con merge commit y ramas conservadas.
 - Commits pequeños con mensajes descriptivos (`feat:`, `fix:`, `docs:`).
 - Revisión del PR por otro miembro antes de fusionar.
 - `.env` y `node_modules/` están en `.gitignore`: nunca se suben.
